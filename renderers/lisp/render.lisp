@@ -1,0 +1,27 @@
+(defun tier (v)
+  (cond ((< v 20) (list 128 128 128))
+        ((< v 35) (list 200 60 60))
+        ((< v 50) (list 220 140 40))
+        ((< v 65) (list 220 210 60))
+        ((< v 80) (list 110 200 90))
+        ((< v 92) (list 70 190 210))
+        (t        (list 190 90 220))))
+
+(defun main ()
+  (let* ((args (cdr sb-ext:*posix-argv*))
+         (vals (mapcar #'parse-integer (subseq args 0 4)))
+         (xs   (list 20 80 140 200)))
+    (format t "P3~%240 120~%255~%")
+    (dotimes (y 120)
+      (dotimes (x 240)
+        (let ((r 13) (g 17) (b 23))
+          (loop for bx in xs
+                for v in vals
+                do (let ((h (floor (+ (* (/ v 100.0) 90) 0.5))))
+                     (when (and (>= x bx) (< x (+ bx 30))
+                                (>= y (- 110 h)) (< y 110))
+                       (destructuring-bind (tr tg tb) (tier v)
+                         (setf r tr g tg b tb)))))
+          (format t "~d ~d ~d~%" r g b))))))
+
+(main)
