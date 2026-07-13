@@ -16,3 +16,4 @@
 /services/wn8-calc/wn8_calc
 *.log
 /tmp/
+*.ali
