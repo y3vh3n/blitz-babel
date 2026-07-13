@@ -1,4 +1,4 @@
-// main.go — Discord-фронтенд blitz-babel.
+// main.go — Discord-фронтенд ittai.
 //
 // Симметрично телеграм-боту: сам не считает статы, парсит команды вида
 // "!stats <nick>", "!card <nick>", "!advisor <класс> <уровень>", зовёт
@@ -40,7 +40,7 @@ func main() {
 	}
 	defer dg.Close()
 
-	log.Println("blitz-babel discord bot запущен, ждём Ctrl+C")
+	log.Println("ittai discord bot запущен, ждём Ctrl+C")
 	stop := make(chan os.Signal, 1)
 	signal.Notify(stop, syscall.SIGINT, syscall.SIGTERM)
 	<-stop

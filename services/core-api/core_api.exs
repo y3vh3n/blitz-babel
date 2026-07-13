@@ -1,5 +1,5 @@
 #!/usr/bin/env elixir
-# core_api.exs — оркестратор blitz-babel.
+# core_api.exs — оркестратор ittai.
 #
 # Сознательно без Mix/Hex-зависимостей (в песочнице нет доступа к hex.pm,
 # да и для CLI-оркестратора одного файла они не нужны) — только чистый
@@ -11,7 +11,7 @@
 #   elixir core_api.exs session-save <nickname> <wn8> <winrate> <dmg> <battles>
 #   elixir core_api.exs session-diff <nickname> <wn8> <winrate> <dmg> <battles>
 
-defmodule BlitzBabel.CoreApi do
+defmodule Ittai.CoreApi do
   @renderers_dir Path.expand("../../renderers", __DIR__)
   @ppm2png Path.expand("../../scripts/ppm2png.sh", __DIR__)
   @dets_file ~c"sessions.dets"
@@ -135,4 +135,4 @@ defmodule BlitzBabel.CoreApi do
   end
 end
 
-BlitzBabel.CoreApi.main(System.argv())
+Ittai.CoreApi.main(System.argv())

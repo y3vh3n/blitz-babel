@@ -1,12 +1,12 @@
-# blitz-babel
+# ittai (一体)
 
 Статистический бот для World of Tanks Blitz (Telegram + Discord), собранный
 как полиглот-монорепо: 27 языков программирования, каждый занят реальным
 делом, а не для галочки.
 
-Название — отсылка к вавилонскому смешению языков: 27 разных языков
-разговаривают друг с другом через один и тот же узкий контракт (аргументы
-командной строки + текст в stdout), как и было задумано с самого начала.
+Название — 一体 (иттай), японское «единство из множества частей»: 27 разных
+языков разговаривают друг с другом через один и тот же узкий контракт
+(аргументы командной строки + текст в stdout) и работают как одно целое.
 
 ## Почему 27, а не "сотня"
 
@@ -74,7 +74,7 @@ gfortran -O2 -o wn8_calc services/wn8-calc/wn8.f90
 
 # боты
 cd bots/discord  && go build -o discord-bot . && DISCORD_TOKEN=... ./discord-bot
-cd bots/telegram && cargo build --release   && TELEGRAM_TOKEN=... ./target/release/blitz-babel-telegram
+cd bots/telegram && cargo build --release   && TELEGRAM_TOKEN=... ./target/release/ittai-telegram
 ```
 
 ### Известные особенности сборки

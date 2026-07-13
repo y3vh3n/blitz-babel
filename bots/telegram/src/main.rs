@@ -1,4 +1,4 @@
-// main.rs — Telegram-фронтенд blitz-babel.
+// main.rs — Telegram-фронтенд ittai.
 //
 // Бот сам ничего не считает: он парсит команды, дёргает WG Blitz API за
 // сырыми статами, зовёт core-api (Elixir) на генерацию PNG-карточки и
@@ -11,7 +11,7 @@ use teloxide::prelude::*;
 use teloxide::utils::command::BotCommands;
 
 #[derive(BotCommands, Clone)]
-#[command(rename_rule = "lowercase", description = "Команды blitz-babel:")]
+#[command(rename_rule = "lowercase", description = "Команды ittai:")]
 enum Cmd {
     #[command(description = "показать статистику игрока")]
     Stats { nickname: String },
@@ -26,7 +26,7 @@ enum Cmd {
 #[tokio::main]
 async fn main() {
     pretty_env_logger::init();
-    log::info!("blitz-babel telegram bot starting");
+    log::info!("ittai telegram bot starting");
 
     let bot = Bot::from_env(); // ждёт TELEGRAM_TOKEN в окружении
 
